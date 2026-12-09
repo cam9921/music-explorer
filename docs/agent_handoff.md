@@ -16,14 +16,11 @@ Then read what's relevant per the Tier-1/Tier-2 list in the project instructions
 
 ## Current state
 
-**Setup in progress (2026-12-09).** The workflow template has been instantiated: Layer B2 (architecture facts, authority index, contract-sync map), the Layer A living docs, `CLAUDE.md`, `.cursor/rules/qa-role.mdc` and a placeholder CI workflow are written. No app code exists yet. Nothing in flight.
-
-The blank template sources were removed (copies remain in the `agentic-devops-training` repo); `teaching/` and `diagrams/` were kept for the workshop. The slot gate is clean. Still open before the first sprint: Camden places `.github/workflows/ci.yml` (remote tools can't write workflow files), pastes two pointer fixes into the Project instructions (already applied to the mirror), and repoints `origin` to the new private repo (DEC-011).
+**Setup complete (2026-12-09).** The workflow template is instantiated: Layer B2 (architecture facts, authority index, contract-sync map), the Layer A living docs, the checklists, `CLAUDE.md`, `.cursor/rules/qa-role.mdc` and a placeholder CI (`.github/workflows/ci.yaml`: docs present + slot gate). The blank template sources were removed (copies remain in the `agentic-devops-training` repo); `teaching/` and `diagrams/` were kept for the workshop. The repo lives at `cam9921/music-explorer` (DEC-011); the setup commit is pushed and Camden reports CI complete. No app code exists yet. Nothing in flight.
 
 ## Immediate next steps
 
-1. Finish setup: CI file placed, Project-instructions pointers pasted, new GitHub repo + `origin` repointed, first commit pushed and CI green.
-2. Spec **Task 001 — app scaffold + real CI** (see `docs/backlog.md`).
+1. Spec **Task 001 — app scaffold + real CI** (see `docs/backlog.md`).
 
 ## Architecture authorities by area (read the one you're touching)
 

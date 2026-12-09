@@ -4,7 +4,7 @@
 
 ## What CI runs
 
-`.github/workflows/ci.yml`, on every push to `main` and every pull request.
+`.github/workflows/ci.yaml`, on every push to `main` and every pull request.
 
 **Current stage: placeholder (DEC-008).** No app code exists yet, so CI checks only the things that already exist:
 
