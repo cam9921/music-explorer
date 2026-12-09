@@ -1,0 +1,49 @@
+# Music Explorer CI. Runbook: docs/devops_pipeline.md
+# Placeholder stage (DEC-008): docs presence + slot gate. Task 001 adds
+# install / typecheck / lint / test / build to this same job.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Living docs present
+        run: |
+          missing=0
+          for f in \
+            CLAUDE.md \
+            .cursor/rules/qa-role.mdc \
+            docs/agent_handoff.md \
+            docs/project_management.md \
+            docs/completed_development.md \
+            docs/bug_log.md \
+            docs/decision-log.md \
+            docs/architecture-facts.md \
+            docs/api_contracts.md \
+            docs/development_workflow.md \
+            docs/devops_pipeline.md \
+            docs/claude_project_instructions.md
+          do
+            if [ ! -f "$f" ]; then echo "::error::missing $f"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Slot gate (no unfilled template slots)
+        run: |
+          # The pattern is written as two quoted halves so this file never matches itself.
+          # ADOPT-IF markers are deliberate "revisit when X" notes and are allowed.
+          if grep -rn --exclude-dir=.git '<''<' . | grep -v 'ADOPT-IF'; then
+            echo "::error::Unfilled template slot(s) listed above."
+            exit 1
+          fi
+          echo "Slot gate clean."
